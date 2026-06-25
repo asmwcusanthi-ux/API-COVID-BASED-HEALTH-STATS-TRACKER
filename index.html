@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<title>COVID Health Stats Tracker</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:#d7ecff;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+background:white;
+padding:30px;
+width:350px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 0 15px #999;
+}
+
+h1{
+font-size:24px;
+color:#0066cc;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:12px;
+border:1px solid #ccc;
+border-radius:8px;
+margin-bottom:15px;
+}
+
+button{
+padding:12px 25px;
+background:#0066cc;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+button:hover{
+background:#004fa3;
+}
+
+.result{
+margin-top:20px;
+font-size:18px;
+}
+
+p{
+margin:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>COVID Tracker</h1>
+
+<input
+type="text"
+id="country"
+placeholder="Enter Country Name">
+
+<button onclick="getStats()">
+Get Stats
+</button>
+
+<div class="result">
+
+<p>Total Cases:
+<span id="cases">-</span>
+</p>
+
+<p>Recovered:
+<span id="recovered">-</span>
+</p>
+
+<p>Deaths:
+<span id="deaths">-</span>
+</p>
+
+</div>
+
+</div>
+
+<script>
+
+async function getStats(){
+
+let country =
+document.getElementById("country").value;
+
+if(country===""){
+alert("Enter country name");
+return;
+}
+
+try{
+
+let response =
+await fetch(
+`https://disease.sh/v3/covid-19/countries/${country}`
+);
+
+let data =
+await response.json();
+
+document.getElementById("cases")
+.innerHTML =
+data.cases.toLocaleString();
+
+document.getElementById("recovered")
+.innerHTML =
+data.recovered.toLocaleString();
+
+document.getElementById("deaths")
+.innerHTML =
+data.deaths.toLocaleString();
+
+}
+
+catch{
+
+alert("Country not found");
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
